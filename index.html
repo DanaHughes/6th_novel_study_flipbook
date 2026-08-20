@@ -392,7 +392,12 @@ const FALLBACK_TEACHERS = [
 
 // Paste a Google Sheets "Publish to web → CSV" link here to edit content live.
 // Leave "" to use the lessons.csv / teachers.csv files in this project.
-const SHEETS = { lessons: "", teachers: "", text: "", images: "" };
+const SHEETS = {
+  lessons: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYhzS11Vu86766OSyOl7mjd94of9JWSR6iAQ38j2EagmKWmEIJVRt481S7ON5VuXn188zudndytYy_/pub?output=csv",
+  teachers: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ5QYQMJVgkr2QVSV8vhlLDssWM-suXR4AVRpP9_KNonSRMwBcOdmo5IuDT04Mg5s3TgxPCUeIT4WvN/pub?output=csv",
+  text: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRwAbQ1AwnbdZ2voksyIqCOX_e7dKp6E3dm5ggSyXq-8T2EKXEYqQawnEvcGaPT1T3A9Lx3VSiufEor/pub?output=csv",
+  images: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQnT-HJ4ssABVge84g1U6FbTbGeNhifH5MnuRcwQMD3Lx6CrgV5vTeqnQ9IjvHNGY2auXeW6_6j4NnO/pub?output=csv"
+};
 
 const IMAGES = {
   cover_photo: "assets/lessons/cover.png",
@@ -471,6 +476,13 @@ function applyTextCsv(csv) {
   return n;
 }
 
+function fixEncoding(s) {
+  return (s || "")
+    .replace(/\u8DEF/g, "\u00B7")   // Sheets round-trip turns · into 路
+    .replace(/\u00E2\u20AC\u201D/g, "\u2014")
+    .replace(/\u00E2\u20AC\u2122/g, "\u2019");
+}
+
 function parseCsv(text) {
   const rows = [];
   let row = [], cell = "", q = false;
@@ -491,7 +503,7 @@ function parseCsv(text) {
   const head = clean[0].map(function (h) { return h.trim().toLowerCase().replace(/\s+/g, "_"); });
   return clean.slice(1).map(function (r) {
     const o = {};
-    head.forEach(function (h, n) { o[h] = (r[n] || "").trim(); });
+    head.forEach(function (h, n) { o[h] = fixEncoding((r[n] || "").trim()); });
     return o;
   });
 }
