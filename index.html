@@ -8,12 +8,12 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="_ds/thrive-communities-design-system-a81a14de-b68e-4f23-ac00-a477035c88c9/tokens/colors.css">
-<link rel="stylesheet" href="_ds/thrive-communities-design-system-a81a14de-b68e-4f23-ac00-a477035c88c9/tokens/typography.css">
-<link rel="stylesheet" href="_ds/thrive-communities-design-system-a81a14de-b68e-4f23-ac00-a477035c88c9/tokens/spacing.css">
-<link rel="stylesheet" href="_ds/thrive-communities-design-system-a81a14de-b68e-4f23-ac00-a477035c88c9/tokens/base.css">
-<link rel="stylesheet" href="_ds/thrive-communities-design-system-a81a14de-b68e-4f23-ac00-a477035c88c9/styles.css">
-<script src="_ds/thrive-communities-design-system-a81a14de-b68e-4f23-ac00-a477035c88c9/_ds_bundle.js"></script>
+<link rel="stylesheet" href="ds/tokens/colors.css">
+<link rel="stylesheet" href="ds/tokens/typography.css">
+<link rel="stylesheet" href="ds/tokens/spacing.css">
+<link rel="stylesheet" href="ds/tokens/base.css">
+<link rel="stylesheet" href="ds/styles.css">
+<script src="ds/_ds_bundle.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;padding:0;height:100%;background:#26401F}
@@ -317,6 +317,7 @@
                 <a href="{{ modal.courseUrl }}" target="_blank" rel="noopener" onClick="{{ modal.onOpen }}" style="display:flex; align-items:center; justify-content:center; gap:10px; height:56px; border-radius:14px; text-decoration:none; font-size:17px; font-weight:600; background:#2F4A26; color:#FFFFFF; box-shadow:0 1px 3px rgba(38,64,31,.14)" style-hover="background:#26401F">{{ modal.openLabel }} <span style="font-size:14px">&#8599;</span></a>
               </sc-if>
             </div>
+          </sc-if>
 
           <sc-if value="{{ modal.hasSteps }}" hint-placeholder-val="{{ false }}">
             <div style="background:#FFFFFF; border:1px solid #E7DDC6; border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:12px">
